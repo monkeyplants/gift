@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COACHING GIFT｜おさるのコーチ</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="大切な人から、ゆうのオンラインコーチング（45分）のギフトが届いています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COACHING GIFT｜話す時間のプレゼント">
+<meta property="og:description" content="大切な人から、ゆうのオンラインコーチング（45分）のギフトが届いています。">
+<meta property="og:image" content="https://monkeyplants.github.io/gift/character-600.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FAF5EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF5EC;
+    --paper: #FFFFFF;
+    --ink: #3A2E28;
+    --sub: #85766B;
+    --line: #ECE2D4;
+    --accent: #D9673F;      /* ボタン・強調 */
+    --accent-dark: #B9502C;
+    --gold: #E9C77E;
+    --ok: #3E8E6B;
+    --err: #C0473A;
+    /* カードの色（種類ごと） */
+    --g1: #F0A36F; --g2: #D9623E;          /* COACHING GIFT：夕焼けのオレンジ */
+    --t1: #9DC2A5; --t2: #4E8466;          /* THANK YOU GIFT：やさしい緑 */
+    --s1: #A99BD3; --s2: #5F5199;          /* SPECIAL GIFT：落ち着いた紫 */
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-weight: 500; line-height: 1.8; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 440px; margin: 0 auto; padding: 20px 16px 56px; }
+  .brand { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; letter-spacing: .18em; color: var(--sub); }
+  .brand .mark { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(90,60,40,.18); }
+
+  /* ゆう（キャラクター）からひとこと */
+  .about .who { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .about .who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px #FBEBD3; }
+  .about .who h2 { margin: 0; }
+  .about .who .by { font-size: 12px; color: var(--sub); }
+
+  /* ---------- 見出し ---------- */
+  .hello { text-align: center; margin: 22px 0 18px; }
+  .hello .small { font-size: 13px; color: var(--sub); letter-spacing: .08em; }
+  .hello h1 { font-size: 21px; font-weight: 700; line-height: 1.6; margin: 4px 0 0; }
+
+  /* ---------- ギフトカード ---------- */
+  .card {
+    position: relative; aspect-ratio: 1.6 / 1; border-radius: 20px; overflow: hidden; color: #fff;
+    background: linear-gradient(140deg, var(--c1), var(--c2));
+    box-shadow: 0 14px 30px -10px rgba(120, 60, 30, .45), 0 2px 6px rgba(0,0,0,.06);
+    --c1: var(--g1); --c2: var(--g2);
+    animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .card.thanks { --c1: var(--t1); --c2: var(--t2); box-shadow: 0 14px 30px -10px rgba(40, 90, 60, .45); }
+  .card.special { --c1: var(--s1); --c2: var(--s2); box-shadow: 0 14px 30px -10px rgba(60, 40, 120, .45); }
+  .card.mini { border-radius: 14px; animation: none; }
+  .card svg.deco { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .card .in { position: absolute; inset: 0; padding: 7% 7.5%; display: flex; flex-direction: column; }
+  .card .kind { font-size: 11px; letter-spacing: .3em; font-weight: 700; opacity: .95; }
+  .card .title { margin-top: auto; font-size: clamp(20px, 6.4vw, 27px); font-weight: 700; line-height: 1.35; text-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .card .what { margin-top: 6px; font-size: 12px; opacity: .95; }
+  .card .foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; padding-right: 15%; font-size: 10.5px; letter-spacing: .06em; opacity: .9; }
+  .card.mini .kind { font-size: 9px; }
+  .card.mini .title { font-size: 16px; }
+  .card.mini .what, .card.mini .foot { font-size: 9.5px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+
+  /* ---------- メッセージ（手紙） ---------- */
+  .letter {
+    position: relative; background: var(--paper); border-radius: 16px; padding: 22px 20px 18px; margin-top: 18px;
+    box-shadow: 0 1px 0 var(--line), 0 8px 20px -14px rgba(90, 60, 40, .35);
+    animation: rise .7s .15s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .letter::before {
+    content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 4px; border-radius: 0 0 4px 4px;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 16px); opacity: .35;
+  }
+  .letter .to { font-weight: 700; font-size: 15px; }
+  .letter .msg { margin-top: 8px; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
+  .letter .from { text-align: right; margin-top: 10px; font-size: 13px; color: var(--sub); }
+
+  /* ---------- 中身の説明 ---------- */
+  .about { margin-top: 22px; background: var(--paper); border-radius: 16px; padding: 18px 20px; }
+  .about h2 { font-size: 15px; margin: 0 0 6px; }
+  .about p { margin: 0; font-size: 14px; }
+  .whatis { margin-top: 14px; background: #FBF3E6; border-radius: 12px; padding: 12px 14px; }
+  .whatis h3 { font-size: 14px; margin: 0 0 4px; }
+  .whatis p { font-size: 13.5px; }
+  .facts { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
+  .facts li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+  .facts li span:first-child { color: var(--sub); white-space: nowrap; }
+  .facts li span:last-child { text-align: right; font-weight: 700; }
+
+  /* ---------- 汎用 ---------- */
+  h2.sec { font-size: 16px; margin: 30px 0 6px; }
+  p.note { font-size: 13px; color: var(--sub); margin: 6px 0; }
+  .box { background: var(--paper); border-radius: 16px; padding: 18px; margin-top: 14px; }
+  .box.center { text-align: center; }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 4px; }
+  label .opt { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--sub); background: #F3E9DC; border-radius: 999px; padding: 0 8px; }
+  input, textarea {
+    width: 100%; font: inherit; font-size: 16px; padding: 11px 13px; border: 1.5px solid var(--line);
+    border-radius: 12px; background: #FFFDF9; color: var(--ink); transition: border-color .2s;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { min-height: 110px; resize: vertical; }
+  button, a.btn {
+    display: block; width: 100%; text-align: center; margin-top: 16px; padding: 15px 16px;
+    border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+    background: var(--accent); color: #fff; text-decoration: none; letter-spacing: .04em;
+    box-shadow: 0 6px 14px -6px rgba(185, 80, 44, .6); transition: transform .1s, background .2s;
+  }
+  button:active, a.btn:active { transform: scale(.98); }
+  button.sub, a.btn.sub { background: transparent; color: var(--accent-dark); border: 1.5px solid var(--accent); box-shadow: none; }
+  a.btn.line { background: #06C755; box-shadow: 0 6px 14px -6px rgba(6, 150, 70, .55); }
+  button:disabled { opacity: .55; cursor: default; }
+  .status { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 12px; border-radius: 999px; background: #F3E9DC; color: var(--ink); }
+  .status.done { background: #E1F0E8; color: var(--ok); }
+  .err { color: var(--err); font-size: 14px; margin-top: 10px; }
+  .ok { color: var(--ok); font-size: 15px; font-weight: 700; }
+  .url { display: flex; gap: 8px; margin-top: 8px; }
+  .url input { font-size: 13px; }
+  .url button { width: auto; margin: 0; padding: 0 16px; font-size: 13px; white-space: nowrap; box-shadow: none; }
+  .steps { padding-left: 1.3em; margin: 10px 0 0; font-size: 14px; }
+  .steps li { margin: 8px 0; }
+  .kw { display: inline-block; font-weight: 700; background: #FFF0D2; padding: 0 8px; border-radius: 6px; }
+  .rules { font-size: 12px; color: var(--sub); margin: 30px 0 0; padding: 14px 0 0 1.2em; border-top: 1px dashed var(--line); }
+  .rules li { margin: 4px 0; }
+  .hidden { display: none; }
+  .fade { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+
+  /* 贈る画面：1枚ずつ */
+  .slot { background: var(--paper); border-radius: 18px; padding: 16px; margin-top: 16px; }
+  .slot .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 700; }
+  .slot .preview { max-width: 260px; margin: 0 auto 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img class="mark charimg" alt="" src="">おさるのコーチ ｜ ゆう</div>
+  <div id="app"></div>
+  <ul class="rules" id="rules"></ul>
+</div>
+
+<script>
+  // ここから下は scripts/build-site.js が作ったもの。直すときは Page.html を直して作り直す。
+  var APP = 'https://script.google.com/macros/s/AKfycbyitOOt8JdjSfFBRsfSQRezc33-a7HausddfcxcGDckLj5XOn60joKDR3nWdoS8v1F6Dg/exec';
+  var DIRECT = APP + (location.search || '');
+  var CHARACTER = 'character-600.jpg';
+  var DATA = null;
+
+  // Google 側の保存・予約の手続きを呼ぶ（google.script.run と同じ形で使えるようにする）
+  function api_(fn, args) {
+    return fetch(APP, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { return r.json(); });
+  }
+  var google = { script: { run: (function () {
+    function make(ok, ng) {
+      var o = {
+        withSuccessHandler: function (f) { return make(f, ng); },
+        withFailureHandler: function (f) { return make(ok, f); }
+      };
+      ['saveGift', 'useGift', 'useInvite'].forEach(function (fn) {
+        o[fn] = function () {
+          api_(fn, Array.prototype.slice.call(arguments)).then(function (res) { if (ok) ok(res); }, function (e) { if (ng) ng(e); });
+        };
+      });
+      return o;
+    }
+    return make(null, null);
+  })() } };
+
+  (function () {
+    var app = document.getElementById('app');
+    app.innerHTML = '<div class="box center" style="color:#85766B">ギフトを開いています…</div>';
+    function fail() {
+      app.innerHTML = '<div class="box center">ページを読み込めませんでした。<br>電波のよいところで、もう一度開いてみてください。' +
+        '<div style="margin-top:14px"><a href="' + DIRECT + '" style="color:#D9704A;font-weight:700">別の方法で開く</a></div></div>';
+    }
+    var sep = location.search ? '&' : '?';
+    fetch(APP + (location.search || '') + sep + 'api=1')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.view) return fail();
+        DATA = d;
+        main();
+      })
+      .catch(fail);
+  })();
+
+  function main() {
+  var app = document.getElementById('app');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function san(n) { n = String(n || ''); return /(さん|様|さま|ちゃん|くん)$/.test(n) ? n : n + 'さん'; }
+
+  // ---------- ギフトカード ----------
+  // 飾り：やわらかい丸、ふたつの吹き出し（＝話す時間）、右上のリボン
+  var DECO =
+    '<svg class="deco" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<circle cx="270" cy="170" r="90" fill="#fff" opacity=".10"/>' +
+      '<circle cx="40" cy="-10" r="70" fill="#fff" opacity=".08"/>' +
+      // 吹き出し（大）
+      '<g opacity=".9" transform="translate(196 58)">' +
+        '<rect x="0" y="0" width="74" height="44" rx="20" fill="#fff" opacity=".22"/>' +
+        '<path d="M18 42 L12 56 L30 44 Z" fill="#fff" opacity=".22"/>' +
+        '<circle cx="22" cy="22" r="3.4" fill="#fff" opacity=".85"/><circle cx="37" cy="22" r="3.4" fill="#fff" opacity=".85"/><circle cx="52" cy="22" r="3.4" fill="#fff" opacity=".85"/>' +
+      '</g>' +
+      // 吹き出し（小・向かい合う）
+      '<g opacity=".9" transform="translate(248 104)">' +
+        '<rect x="0" y="0" width="46" height="30" rx="15" fill="#fff" opacity=".16"/>' +
+        '<path d="M34 28 L42 40 L28 30 Z" fill="#fff" opacity=".16"/>' +
+        '<path d="M15 15 q8 -9 16 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>' +
+      '</g>' +
+      // リボン
+      '<rect x="262" y="0" width="14" height="200" fill="var(--gold)" opacity=".92"/>' +
+      '<g transform="translate(269 30)">' +
+        '<path d="M0 0 C -18 -16 -30 -4 -20 6 C -14 12 -6 8 0 0 Z" fill="var(--gold)"/>' +
+        '<path d="M0 0 C 18 -16 30 -4 20 6 C 14 12 6 8 0 0 Z" fill="var(--gold)"/>' +
+        '<path d="M0 0 L -12 26 L -6 24 L -4 30 Z" fill="var(--gold)" opacity=".9"/>' +
+        '<path d="M0 0 L 12 26 L 6 24 L 4 30 Z" fill="var(--gold)" opacity=".9"/>' +
+        '<circle r="5" fill="#F4D99C"/>' +
+      '</g>' +
+    '</svg>';
+
+  function kindOf(t) {
+    if (t.type === 'THANK YOU GIFT') return { cls: 'thanks', kind: 'THANK YOU GIFT', title: 'ありがとうを、<br>あなたに。' };
+    if (t.type === 'SPECIAL GIFT') return { cls: 'special', kind: 'SPECIAL GIFT', title: '話す時間の<br>プレゼント' };
+    return { cls: '', kind: 'COACHING GIFT', title: '話す時間の<br>プレゼント' };
+  }
+
+  function cardHtml(t, opts) {
+    opts = opts || {};
+    var k = kindOf(t);
+    return '<div class="card ' + k.cls + (opts.mini ? ' mini' : '') + '">' + DECO +
+      '<div class="in">' +
+        '<div class="kind">' + k.kind + '</div>' +
+        '<div class="title">' + k.title + '</div>' +
+        '<div class="what">ゆうのオンラインコーチング ｜ 45分</div>' +
+        '<div class="foot"><span>' + (t.expires ? esc(t.expires) + ' まで' : '') + '</span><span>' + (t.id ? 'No. ' + esc(t.id) : '') + '</span></div>' +
+      '</div></div>';
+  }
+
+  function letterHtml(t) {
+    if (!t.message && !t.toName) return '';
+    var h = '<div class="letter">';
+    if (t.toName) h += '<div class="to">' + esc(san(t.toName)) + 'へ</div>';
+    if (t.message) h += '<div class="msg">' + esc(t.message) + '</div>';
+    if (t.giver && t.type !== 'THANK YOU GIFT') h += '<div class="from">' + esc(t.giver) + 'より</div>';
+    return h + '</div>';
+  }
+
+  function aboutHtml(t, extra) {
+    return '<div class="about">' +
+      '<div class="who"><img class="charimg" alt="おさるのコーチ" src=""><div><h2>どんなギフト？</h2><div class="by">おさるのコーチ ゆう より</div></div></div>' +
+      '<p>ゆうと、オンラインで45分お話しする時間です。<br>まだ言葉になっていないモヤモヤのままで大丈夫。話しながら、一緒に整理していきます。</p>' +
+      // コーチングの説明（ゆうの文章・2026-12-07）
+      '<div class="whatis"><h3>コーチングって？</h3>' +
+        '<p>コーチングとは、対話を通して自分の気持ちや考えを整理し、自分なりの答えを見つけていくものです。<br>' +
+        '悩んでいることや、やりたいけど一歩踏み出せないことなどを、ゆうと一緒に考えていきます。<br>' +
+        '誰かに正解を教えてもらうのではなく、自分が本当はどうしたいのかを見つける、あなたのための時間です。</p></div>' +
+      '<ul class="facts">' +
+        '<li><span>内容</span><span>オンラインコーチング 45分（無料）</span></li>' +
+        (t.expires ? '<li><span>有効期限</span><span>' + esc(t.expires) + ' まで</span></li>' : '') +
+        (t.id ? '<li><span>チケット番号</span><span>' + esc(t.id) + '</span></li>' : '') +
+        (extra || '') +
+      '</ul></div>';
+  }
+
+  function statusLabel(s) {
+    var done = (s === '実施済み');
+    return '<span class="status' + (done ? ' done' : '') + '">' + esc(s) + '</span>';
+  }
+
+  function copyFrom(id, btn) {
+    var el = document.getElementById(id);
+    el.select(); el.setSelectionRange(0, 99999);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    if (!ok && navigator.clipboard) { navigator.clipboard.writeText(el.value); ok = true; }
+    btn.textContent = ok ? 'コピーしました' : '長押しでコピー';
+    setTimeout(function () { btn.textContent = 'コピー'; }, 2000);
+  }
+
+  function urlBox(id, url) {
+    return '<div class="url"><input id="' + id + '" readonly value="' + esc(url) + '">' +
+      '<button type="button" onclick="copyFrom(\'' + id + '\', this)">コピー</button></div>';
+  }
+
+  // ---------- 予約へ進む（受け取り画面・招待ページ共通） ----------
+  function bookingHtml(res) {
+    var h = '<div class="box fade"><div class="ok">✓ ギフトの確認ができました</div>' +
+      '<ol class="steps">' +
+      '<li>下のボタンから、ゆうの予約ページを開きます。</li>' +
+      '<li>ご都合のいい日時を選んでください。</li>' +
+      '<li>予約のときに、メモ欄に <span class="kw">' + esc(res.keyword || 'ギフト') + '</span> と書いてください。</li>' +
+      '<li>お名前とメールアドレスは、<b>いま入力したものと同じ</b>にしてください（ギフトの確認に使います）。</li>' +
+      '</ol>';
+    if (res.timerexUrl) {
+      h += '<a class="btn" href="' + esc(res.timerexUrl) + '" target="_blank" rel="noopener">予約ページを開く</a>';
+    } else {
+      h += '<p class="err">予約ページの準備中です。ゆうにご連絡ください。</p>';
+    }
+    return h + '</div>';
+  }
+
+  function useForm(prefix, note, collapsed) {
+    var h = '';
+    if (collapsed) h += '<button id="' + prefix + 'Open" type="button">ギフトを使う</button>';
+    h += '<div class="box' + (collapsed ? ' hidden' : '') + '" id="' + prefix + 'Box">' +
+      (note ? '<p class="note" style="margin-top:0">' + note + '</p>' : '') +
+      '<label>お名前</label><input id="' + prefix + 'Name" autocomplete="name">' +
+      '<label>メールアドレス</label><input id="' + prefix + 'Email" type="email" autocomplete="email" inputmode="email">' +
+      '<p class="note">予約の確認と、ギフトについてのご連絡に使います。</p>' +
+      '<label>InstagramのID <span class="opt">任意</span></label>' +
+      '<input id="' + prefix + 'Insta" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：sakura_123">' +
+      '<p class="note">日程の変更など、急ぎでご連絡が必要なときにだけ使わせていただきます。</p>' +
+      '<button id="' + prefix + 'Btn" type="button">予約に進む</button>' +
+      '<div class="err" id="' + prefix + 'Err"></div></div>';
+    return h;
+  }
+
+  function bindUse(prefix, call) {
+    var open = document.getElementById(prefix + 'Open');
+    if (open) open.onclick = function () {
+      open.classList.add('hidden');
+      var box = document.getElementById(prefix + 'Box');
+      box.classList.remove('hidden'); box.classList.add('fade');
+      document.getElementById(prefix + 'Name').focus();
+    };
+    var btn = document.getElementById(prefix + 'Btn');
+    btn.onclick = function () {
+      var name = document.getElementById(prefix + 'Name').value;
+      var email = document.getElementById(prefix + 'Email').value;
+      var insta = document.getElementById(prefix + 'Insta').value;
+      var err = document.getElementById(prefix + 'Err');
+      err.textContent = '';
+      btn.disabled = true; btn.textContent = '確認しています…';
+      call(name, email, insta, function (res) {
+        if (res && res.ok) {
+          document.getElementById(prefix + 'Box').outerHTML = bookingHtml(res);
+        } else {
+          err.textContent = (res && res.message) || 'うまくいきませんでした。もう一度お試しください。';
+          btn.disabled = false; btn.textContent = '予約に進む';
+        }
+      });
+    };
+  }
+
+  function run(fn, args, cb) {
+    var r = google.script.run
+      .withSuccessHandler(cb)
+      .withFailureHandler(function () { cb({ ok: false, message: '通信がうまくいきませんでした。時間をおいてお試しください。' }); });
+    r[fn].apply(r, args);
+  }
+
+  // ---------- 受け取り画面 ----------
+  function renderTicket(d) {
+    var t = d.ticket;
+    var h = '<div class="hello">';
+    if (t.type === 'THANK YOU GIFT') {
+      h += '<div class="small">THANK YOU GIFT</div><h1>ギフトをつないでくれて、<br>ありがとう。</h1>';
+    } else if (t.giver) {
+      h += '<div class="small">COACHING GIFT</div><h1>' + esc(san(t.giver)) + 'から<br>ギフトが届きました🎁</h1>';
+    } else {
+      h += '<div class="small">COACHING GIFT</div><h1>ギフトが届きました🎁</h1>';
+    }
+    h += '</div>' + cardHtml(t) + letterHtml(t);
+
+    if (t.status === '実施済み') {
+      h += '<div class="box center">このギフトは使われました。<br>素敵な時間になっていたらうれしいです。</div>';
+    } else if (t.status === '予約済み') {
+      h += '<div class="box center">このギフトで、予約が入っています。<br>当日お会いできるのを楽しみにしています。</div>';
+    } else if (t.status === '期限切れ' || t.status === '無効') {
+      h += '<div class="box center">このギフトは有効期限（' + esc(t.expires) + '）が過ぎています。<br>気になる方は、ゆうのInstagramからお気軽にご連絡ください。</div>';
+    } else if (t.status === '未使用' && t.type === 'COACHING GIFT') {
+      h += '<div class="box center">このギフトは、まだ贈り主さんが準備中です。</div>';
+    } else {
+      h += aboutHtml(t);
+      var note = t.type === 'THANK YOU GIFT'
+        ? 'あなたのためのギフトです。お名前とメールアドレスを入れて、予約に進んでください。'
+        : 'お名前とメールアドレスを入れてください。予約するかどうかは、このあとで決めて大丈夫です。';
+      h += useForm('u', note, true);
+    }
+    app.innerHTML = h;
+    if (document.getElementById('uBtn')) {
+      bindUse('u', function (name, email, insta, cb) { run('useGift', [t.id, name, email, insta], cb); });
+    }
+  }
+
+  // ---------- 贈る画面（持ち主） ----------
+  function renderPack(d) {
+    var h = '<div class="hello"><div class="small">COACHING GIFT × 2</div>' +
+      '<h1>' + esc(san(d.owner)) + 'へ<br>大切な人に贈れるギフトです</h1></div>' +
+      '<p class="note" style="text-align:center">「この時間、あの人にも届けたいな」と思う人がいたら、贈ってみてください。<br>贈る相手がいないときは、無理に使わなくて大丈夫です。</p>';
+    d.tickets.forEach(function (t, i) {
+      h += '<div class="slot" id="t' + i + '">' + packTicketHtml(t, i, d) + '</div>';
+    });
+    if (d.thanks) {
+      h += '<h2 class="sec">あなたへのお礼</h2><p class="note">ギフトをつないでくれて、ありがとうございます。こちらは、あなたが使えるチケットです。</p>' +
+        cardHtml(d.thanks) +
+        '<a class="btn" href="' + esc(d.thanks.url) + '">THANK YOU GIFT を使う</a>';
+    }
+    app.innerHTML = h;
+    d.tickets.forEach(function (t, i) { bindPackTicket(t, i, d); });
+  }
+
+  function packTicketHtml(t, i, d) {
+    var h = '<div class="head"><span>ギフト ' + (i + 1) + '枚目</span>' + statusLabel(t.status) + '</div>' +
+      '<div class="preview">' + cardHtml(t, { mini: true }) + '</div>';
+    if (t.status === '未使用' || t.status === '贈り済み') {
+      if (t.status === '贈り済み') {
+        h += '<p class="note">' + esc(san(t.toName)) + 'に贈るURLです。LINEやDMで送ってください。</p>' +
+          urlBox('u' + i, t.url) +
+          '<a class="btn line" href="https://line.me/R/msg/text/?' + encodeURIComponent(san(t.toName) + 'へ\nコーチングのギフトを贈ります🎁\n' + t.url) + '">LINEで送る</a>' +
+          '<button class="sub" type="button" id="edit' + i + '">メッセージを書き直す</button>';
+      }
+      h += '<div id="f' + i + '" class="' + (t.status === '贈り済み' ? 'hidden' : '') + '">' +
+        '<label>贈る相手のお名前</label><input id="n' + i + '" value="' + esc(t.toName) + '" placeholder="例：さくら">' +
+        '<label>メッセージ</label><textarea id="m' + i + '" placeholder="例：わたしはゆうさんと話して、気持ちがすっと整理できたよ。よかったら使ってみてね。">' + esc(t.message) + '</textarea>' +
+        (d.hasEmail ? '' :
+          '<label>あなたのメールアドレス（任意）</label><input id="e' + i + '" type="email" inputmode="email">' +
+          '<p class="note">お相手がギフトを使ったとき、お礼のチケットをお届けするために使います。</p>') +
+        '<button type="button" id="b' + i + '">贈るURLをつくる</button><div class="err" id="err' + i + '"></div></div>' +
+        '<p class="note">有効期限：' + esc(t.expires) + ' まで</p>';
+    } else if (t.status === '期限切れ') {
+      h += '<p class="note">有効期限（' + esc(t.expires) + '）が過ぎました。</p>';
+    } else {
+      h += '<p class="note">' + esc(san(t.toName)) + 'に届いています。' +
+        (t.status === '実施済み' ? 'ゆうとのセッションを受けてくれました。' : '') + '</p>';
+    }
+    return h;
+  }
+
+  function bindPackTicket(t, i, d) {
+    var edit = document.getElementById('edit' + i);
+    if (edit) edit.onclick = function () { document.getElementById('f' + i).classList.remove('hidden'); edit.classList.add('hidden'); };
+    var b = document.getElementById('b' + i);
+    if (!b) return;
+    b.onclick = function () {
+      var name = document.getElementById('n' + i).value;
+      var msg = document.getElementById('m' + i).value;
+      var em = document.getElementById('e' + i) ? document.getElementById('e' + i).value : '';
+      var err = document.getElementById('err' + i);
+      err.textContent = '';
+      b.disabled = true; b.textContent = 'つくっています…';
+      run('saveGift', [d.packId, d.key, t.id, name, msg, em], function (res) {
+        if (res && res.ok) {
+          if (em) d.hasEmail = true;
+          var nt = res.ticket; nt.status = '贈り済み';
+          d.tickets[i] = nt;
+          document.getElementById('t' + i).innerHTML = packTicketHtml(nt, i, d);
+          bindPackTicket(nt, i, d);
+        } else {
+          err.textContent = (res && res.message) || 'うまくいきませんでした。';
+          b.disabled = false; b.textContent = '贈るURLをつくる';
+        }
+      });
+    };
+  }
+
+  // ---------- 招待ページ（講座主） ----------
+  function renderRoute(d) {
+    var t = { type: 'SPECIAL GIFT', expires: '' };
+    var h = '<div class="hello"><div class="small">SPECIAL GIFT</div>' +
+      '<h1>' + esc(san(d.host)) + 'から<br>' + esc(d.course ? d.course + 'のみなさんへ' : '受講生のみなさんへ') + '</h1></div>' +
+      cardHtml(t);
+    var extra = '<li><span>ご招待</span><span>' + esc(d.course || '受講生') + '</span></li>' +
+      (d.limit ? '<li><span>人数</span><span>先着 ' + esc(d.limit) + ' 名' + (d.remaining != null ? '（残り ' + esc(d.remaining) + ' 名）' : '') + '</span></li>' : '');
+    if (!d.open) {
+      h += '<div class="box center">この招待は受付を終了しました。</div>';
+    } else if (d.remaining === 0) {
+      h += '<div class="box center">ごめんなさい、枠がいっぱいになりました。</div>';
+    } else {
+      h += aboutHtml(t, extra);
+      h += useForm('r', 'お名前とメールアドレスを入れてください。予約するかどうかは、このあとで決めて大丈夫です。', true);
+    }
+    app.innerHTML = h;
+    if (document.getElementById('rBtn')) {
+      bindUse('r', function (name, email, insta, cb) { run('useInvite', [d.routeId, name, email, insta], cb); });
+    }
+  }
+
+  function renderError(d) {
+    app.innerHTML = '<div class="box center" style="margin-top:24px">' + esc(d.message) + '</div>';
+  }
+
+  ({ pack: renderPack, ticket: renderTicket, route: renderRoute, error: renderError }[DATA.view] || renderError)(DATA);
+
+  // ---------- 注意書き（見る人に合わせて書き分ける） ----------
+  var RULES = {
+    // 贈る人が見る画面
+    pack: [
+      'ギフトを受け取った方は、ゆうのオンラインコーチング（45分）を無料で受けられます。',
+      'ゆうのコーチングが初めての方が対象です。',
+      'ギフトを受け取った方には、有効期限までにご予約いただく必要があります。予約が取れていれば、セッションの日は期限のあとでも大丈夫です。',
+      'コーチングは成果を約束するものではありません。お話しした内容は、ご本人の許可なく外に出しません。',
+      'ギフトを贈ったり使ったりしたあとに、感想や投稿をお願いすることはありません。'
+    ],
+    // 受け取った人・招待ページを開いた人が見る画面
+    use: [
+      'ゆうのオンラインコーチング（45分）を、無料で受けられるギフトです。',
+      'ゆうのコーチングが初めての方が対象です（THANK YOU GIFTを除く）。',
+      '有効期限までにご予約ください。予約が取れていれば、セッションの日は期限のあとでも大丈夫です。',
+      'コーチングは成果を約束するものではありません。お話しした内容は、ご本人の許可なく外に出しません。',
+      'このギフトを使ったあとに、感想や投稿をお願いすることはありません。'
+    ]
+  };
+  (function () {
+    var list = DATA.view === 'pack' ? RULES.pack : (DATA.view === 'error' ? [] : RULES.use);
+    var ul = document.getElementById('rules');
+    if (!list.length) { ul.style.display = 'none'; return; }
+    ul.innerHTML = list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+  })();
+  Array.prototype.forEach.call(document.querySelectorAll('img.charimg'), function (img) {
+    if (CHARACTER) img.src = CHARACTER; else img.style.display = 'none';
+  });
+  // 入口ページ（monkeyplants.github.io/gift/）に「ちゃんと表示できた」と知らせる。
+  // 届かなければ、入口ページが「開けないときはこちら」を出す。
+  try { window.top.postMessage({ gift: 'ready' }, '*'); } catch (e) {}
+  }
+</script>
+</body>
+</html>
